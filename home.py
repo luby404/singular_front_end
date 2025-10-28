@@ -1,4 +1,8 @@
-from singular import Button, Component
+from singular import (
+    Component,
+    Button,
+    View
+)
 
 class Home(Component):
     def __init__(self, selector="app"):
@@ -7,11 +11,14 @@ class Home(Component):
 
     def increment(self):
         self.set_state({"count": self.state["count"] + 1})
-        print("oi")
+        print("compoenete atualizado pelo python")
+        
 
     def render(self):
         num = self.state["count"]
-        return Button(f"contar {num}", on_click=self.increment)
+        return View(
+            Button(f"contar {num}", on_click=self.increment),
+        )
 
 
 
