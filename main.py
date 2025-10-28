@@ -1,10 +1,7 @@
-from core import Render
+from singular import Render
 
 from home import Home
 
 Render(
-    Home(),
-    Home(),
-    Home(),
     Home(),
 )

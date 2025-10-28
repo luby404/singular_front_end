@@ -74,12 +74,8 @@ class Component:
 
     def update(self):
         new_root = self.render().render()
-
-
         old_root = self.element._el
         old_root.replaceWith(new_root)
-
-
         self.element._el = new_root
 
 

@@ -5,7 +5,7 @@ class Home(Component):
         super().__init__()
         self.state = {"count": 0}
 
-    def increment(self, ev):
+    def increment(self):
         self.set_state({"count": self.state["count"] + 1})
         print("oi")
 
