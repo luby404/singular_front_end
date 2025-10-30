@@ -58,18 +58,15 @@ class Text(BaseElement):
             content=text
         )
 
-
 class Button(BaseElement):
     def __init__(self, text:str, on_click=None):
         super().__init__(name="button", content=text)
 
         if on_click: self.on_click(on_click)
 
-
 class Input(BaseElement):
     ...
     
-
 class Table(BaseElement):
     ...
 

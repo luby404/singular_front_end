@@ -1,4 +1,4 @@
-from browser import document, html
+from browser import document, html, window
 
 # Guarda componentes montados
 _components = {}
@@ -84,3 +84,25 @@ class Render:
         # Monta o componente automaticamente
         for component in components: document["app"] <= component.mount()
 
+
+
+
+
+def handle_route(ev=None):
+    h = window.location.hash #or "#/"
+    print(h)
+    document['app'].clear()
+    
+    if h == "#/" or h == "":
+        document['app'] <= html.H1("home")
+    elif h.startswith("#/about"):
+        document['app'] <= html.H1("sobre")
+    else:
+       
+        document['app'] <= html.H1("404")
+        document['app'] <= html.P(f"Rota {h} não encontrada")
+
+
+handle_route()
+
+window.addEventListener("hashchange", handle_route)
